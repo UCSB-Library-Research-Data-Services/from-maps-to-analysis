@@ -1,12 +1,15 @@
 ---
 title: "Geospatial analysis"
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
-As you can guess, this part is still a work in progress. Check
-back winter quarter, 2027 to see our progress
+As you can guess, this part is still a work in progress. Check back
+winter quarter, 2027 to see our progress
 
-We are still discussing what tool to emphasize. Will we leave ArcGIS Online
-behind for part 3 of the series?
+We are still discussing what tool to emphasize. Will we leave ArcGIS
+Online behind for part 3 of the series?
 
 Will we move to the Free and Open Source QGIS?
 
@@ -14,44 +17,93 @@ Stay tuned to find out!
 
 ## AGO layers vs. local layers
 
-Keeping track of where the data underlying layers is located is challenging even for advanced geospatial analysts. 
+Keeping track of where the data underlying layers is located is
+challenging even for advanced geospatial analysts.
 
-– Will this session turn out to be very much a ‘where are my files’ reinforcement like we try to make the Unix Shell?
+– Will this session turn out to be very much a ‘where are my files’
+reinforcement like we try to make the Unix Shell?
 
-## Flavors of data analysis: 
+## Flavors of data analysis:
 
-- buffering
-- interpolation
-- zonal statistics
-- raster calculation
+-   buffering
+-   interpolation
+-   zonal statistics
+-   raster calculations
+-   spatial analysis
 
 ### Raster calculations
 
-Example analysis: from workshop 2, how did that slope layer get made?
-With a raster calculation.
+### Calculated Raster Data: Slope
+
+You can also perform calculations to turn a DEM into a slope layer. We
+already made this slope layer for you as it can be a computing intensive
+task. This is another continuous dataset. You can call it derivative
+data.
+
+We will learn how it was made in workshop 3, but for now we will use it
+to examine, with our eyes, where the steepest bike routes up into our
+foothills are. Add this raster layer by searching for
+`SantaBarbara_slope` within the UCSB organization or navigating to our
+group:
+
+![](images/workshop2/roads_over_slope.png)
+
+Let's use another stretched raster style, with the `Spectrum full light`
+color scheme.
+
+**POP QUIZ:** Using the slope layer, zoom in to campus. Adjust the
+stretch style options so that you can clearly see the buildings and
+cliffs.
+
+What does this tell you was INCORRECT when we defined our DEM as a DTM
+versus a DSM? Is our DEM a bare-earth model or a topmost-surface model?
+
+![](images/workshop2/slope.png)
+
+Resymbolize your slope layer to a color scheme that makes sense to you.
+Look up into the foothills. Which paths look steepest for our
+theoretical bike ride?
+
+Make a copy of the DEM and have both classed and stretched versions on
+your map.
+
+For the stretch, turn on 'dynamic range adjustment' so that we can see
+the campus buildings when we zoom in.
+
+Rename the layers so that you can keep track of them:
+
+-   Slope
+-   DEM Stretched
+-   DEM Classed
+
+![](images/workshop2/symbolizing_slope.png){width="60%"}
+
+Can't keep up? We are at [Bike map
+5](https://ucsb.maps.arcgis.com/home/item.html?id=5431b37143554f6d910baac000f61869#overview)
 
 ### Buffering
-Example analysis: maybe your friend is really afraid of heights, and wants to make sure that the route doesn't include super steep drop offs. 
 
-1. buffer 30 meters around the streets
-1. There's a chance to teach about credits here. The buffer costs 2.x credits.
-1. gotcha: layers much have unique names across the organization.
-So use your initials in this step. `sb_jj_roads_buffer`
-1. Find clusters of large values in the pixels that lay underneath the buffer.
-1. highlight any intersection with areas where there are large numbers of very steep pixels nearby.
-1. Cutting a raster to a mask is called `nibbling`
+Example analysis: maybe your friend is really afraid of heights, and
+wants to make sure that the route doesn't include super steep drop offs.
 
+1.  buffer 30 meters around the streets
+2.  There's a chance to teach about credits here. The buffer costs 2.x
+    credits.
+3.  gotcha: layers much have unique names across the organization. So
+    use your initials in this step. `sb_jj_roads_buffer`
+4.  Find clusters of large values in the pixels that lay underneath the
+    buffer.
+5.  highlight any intersection with areas where there are large numbers
+    of very steep pixels nearby.
+6.  Cutting a raster to a mask is called `nibbling`
 
 ### another
+
 Which parts of campus are least served by the bike path network?
 
-
-Potential simple analysis as end product  (this section should be moved to 3) 
-- Zonal statistics 
-- Count number of points within a polygon 
-- Heatmap from points 
-- Buffering
-
+Potential simple analysis as end product (this section should be moved
+to 3) - Zonal statistics - Count number of points within a polygon -
+Heatmap from points - Buffering
 
 ## On the fly
 

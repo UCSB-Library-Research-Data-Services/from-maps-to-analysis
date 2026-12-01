@@ -355,54 +355,6 @@ Either way, values clustered near zero are going to be hard to read:
 Can't keep up? We are at [Bike map
 4](https://ucsb.maps.arcgis.com/home/item.html?id=67f68e410ca944729a85e6bd4619676d#overview)
 
-### Calculated Raster Data: Slope
-
-You can also perform calculations to turn a DEM into a slope layer. We
-already made this slope layer for you as it can be a computing intensive
-task. This is another continuous dataset. You can call it derivative
-data.
-
-We will learn how it was made in workshop 3, but for now we will use it
-to examine, with our eyes, where the steepest bike routes up into our
-foothills are. Add this raster layer by searching for
-`SantaBarbara_slope` within the UCSB organization or navigating to our
-group:
-
-![](images/workshop2/roads_over_slope.png)
-
-Let's use another stretched raster style, with the `Spectrum full light`
-color scheme.
-
-**POP QUIZ:** Using the slope layer, zoom in to campus. Adjust the
-stretch style options so that you can clearly see the buildings and
-cliffs.
-
-What does this tell you was INCORRECT when we defined our DEM as a DTM
-versus a DSM? Is our DEM a bare-earth model or a topmost-surface model?
-
-![](images/workshop2/slope.png)
-
-Resymbolize your slope layer to a color scheme that makes sense to you.
-Look up into the foothills. Which paths look steepest for our
-theoretical bike ride?
-
-Make a copy of the DEM and have both classed and stretched versions on
-your map.
-
-For the stretch, turn on 'dynamic range adjustment' so that we can see
-the campus buildings when we zoom in.
-
-Rename the layers so that you can keep track of them:
-
--   Slope
--   DEM Stretched
--   DEM Classed
-
-![](images/workshop2/symbolizing_slope.png){width="60%"}
-
-Can't keep up? We are at [Bike map
-5](https://ucsb.maps.arcgis.com/home/item.html?id=5431b37143554f6d910baac000f61869#overview)
-
 ## Categorical Rasters - Land Cover
 
 **Categorical vs. Continuous Data**
