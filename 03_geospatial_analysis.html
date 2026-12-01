@@ -132,6 +132,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#flavors-of-data-analysis" id="toc-flavors-of-data-analysis" class="nav-link" data-scroll-target="#flavors-of-data-analysis">Flavors of data analysis:</a>
   <ul class="collapse">
   <li><a href="#raster-calculations" id="toc-raster-calculations" class="nav-link" data-scroll-target="#raster-calculations">Raster calculations</a></li>
+  <li><a href="#calculated-raster-data-slope" id="toc-calculated-raster-data-slope" class="nav-link" data-scroll-target="#calculated-raster-data-slope">Calculated Raster Data: Slope</a></li>
   <li><a href="#buffering" id="toc-buffering" class="nav-link" data-scroll-target="#buffering">Buffering</a></li>
   <li><a href="#another" id="toc-another" class="nav-link" data-scroll-target="#another">another</a></li>
   </ul></li>
@@ -179,11 +180,32 @@ ul.task-list li input[type="checkbox"] {
 <li>buffering</li>
 <li>interpolation</li>
 <li>zonal statistics</li>
-<li>raster calculation</li>
+<li>raster calculations</li>
+<li>spatial analysis</li>
 </ul>
 <section id="raster-calculations" class="level3">
 <h3 class="anchored" data-anchor-id="raster-calculations">Raster calculations</h3>
-<p>Example analysis: from workshop 2, how did that slope layer get made? With a raster calculation.</p>
+</section>
+<section id="calculated-raster-data-slope" class="level3">
+<h3 class="anchored" data-anchor-id="calculated-raster-data-slope">Calculated Raster Data: Slope</h3>
+<p>You can also perform calculations to turn a DEM into a slope layer. We already made this slope layer for you as it can be a computing intensive task. This is another continuous dataset. You can call it derivative data.</p>
+<p>We will learn how it was made in workshop 3, but for now we will use it to examine, with our eyes, where the steepest bike routes up into our foothills are. Add this raster layer by searching for <code>SantaBarbara_slope</code> within the UCSB organization or navigating to our group:</p>
+<p><img src="images/workshop2/roads_over_slope.png" class="img-fluid"></p>
+<p>Let’s use another stretched raster style, with the <code>Spectrum full light</code> color scheme.</p>
+<p><strong>POP QUIZ:</strong> Using the slope layer, zoom in to campus. Adjust the stretch style options so that you can clearly see the buildings and cliffs.</p>
+<p>What does this tell you was INCORRECT when we defined our DEM as a DTM versus a DSM? Is our DEM a bare-earth model or a topmost-surface model?</p>
+<p><img src="images/workshop2/slope.png" class="img-fluid"></p>
+<p>Resymbolize your slope layer to a color scheme that makes sense to you. Look up into the foothills. Which paths look steepest for our theoretical bike ride?</p>
+<p>Make a copy of the DEM and have both classed and stretched versions on your map.</p>
+<p>For the stretch, turn on ‘dynamic range adjustment’ so that we can see the campus buildings when we zoom in.</p>
+<p>Rename the layers so that you can keep track of them:</p>
+<ul>
+<li>Slope</li>
+<li>DEM Stretched</li>
+<li>DEM Classed</li>
+</ul>
+<p><img src="images/workshop2/symbolizing_slope.png" class="img-fluid" style="width:60.0%"></p>
+<p>Can’t keep up? We are at <a href="https://ucsb.maps.arcgis.com/home/item.html?id=5431b37143554f6d910baac000f61869#overview">Bike map 5</a></p>
 </section>
 <section id="buffering" class="level3">
 <h3 class="anchored" data-anchor-id="buffering">Buffering</h3>

@@ -178,10 +178,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#map-setup" id="toc-map-setup" class="nav-link" data-scroll-target="#map-setup">Map Setup</a></li>
   </ul></li>
-  <li><a href="#exploring-raster-data" id="toc-exploring-raster-data" class="nav-link" data-scroll-target="#exploring-raster-data">Exploring Raster Data</a>
-  <ul class="collapse">
-  <li><a href="#calculated-raster-data-slope" id="toc-calculated-raster-data-slope" class="nav-link" data-scroll-target="#calculated-raster-data-slope">Calculated Raster Data: Slope</a></li>
-  </ul></li>
+  <li><a href="#exploring-raster-data" id="toc-exploring-raster-data" class="nav-link" data-scroll-target="#exploring-raster-data">Exploring Raster Data</a></li>
   <li><a href="#categorical-rasters---land-cover" id="toc-categorical-rasters---land-cover" class="nav-link" data-scroll-target="#categorical-rasters---land-cover">Categorical Rasters - Land Cover</a>
   <ul class="collapse">
   <li><a href="#multi-band-rasters" id="toc-multi-band-rasters" class="nav-link" data-scroll-target="#multi-band-rasters">Multi-band Rasters</a></li>
@@ -496,27 +493,6 @@ Note
 <p><a href="images/workshop2/classed_dem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="images/workshop2/classed_dem.png" class="img-fluid"></a></p>
 <p>Can’t keep up? We are at <a href="https://ucsb.maps.arcgis.com/home/item.html?id=67f68e410ca944729a85e6bd4619676d#overview">Bike map 4</a></p>
 </section>
-<section id="calculated-raster-data-slope" class="level3">
-<h3 class="anchored" data-anchor-id="calculated-raster-data-slope">Calculated Raster Data: Slope</h3>
-<p>You can also perform calculations to turn a DEM into a slope layer. We already made this slope layer for you as it can be a computing intensive task. This is another continuous dataset. You can call it derivative data.</p>
-<p>We will learn how it was made in workshop 3, but for now we will use it to examine, with our eyes, where the steepest bike routes up into our foothills are. Add this raster layer by searching for <code>SantaBarbara_slope</code> within the UCSB organization or navigating to our group:</p>
-<p><a href="images/workshop2/roads_over_slope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="images/workshop2/roads_over_slope.png" class="img-fluid"></a></p>
-<p>Let’s use another stretched raster style, with the <code>Spectrum full light</code> color scheme.</p>
-<p><strong>POP QUIZ:</strong> Using the slope layer, zoom in to campus. Adjust the stretch style options so that you can clearly see the buildings and cliffs.</p>
-<p>What does this tell you was INCORRECT when we defined our DEM as a DTM versus a DSM? Is our DEM a bare-earth model or a topmost-surface model?</p>
-<p><a href="images/workshop2/slope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="images/workshop2/slope.png" class="img-fluid"></a></p>
-<p>Resymbolize your slope layer to a color scheme that makes sense to you. Look up into the foothills. Which paths look steepest for our theoretical bike ride?</p>
-<p>Make a copy of the DEM and have both classed and stretched versions on your map.</p>
-<p>For the stretch, turn on ‘dynamic range adjustment’ so that we can see the campus buildings when we zoom in.</p>
-<p>Rename the layers so that you can keep track of them:</p>
-<ul>
-<li>Slope</li>
-<li>DEM Stretched</li>
-<li>DEM Classed</li>
-</ul>
-<p><a href="images/workshop2/symbolizing_slope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="images/workshop2/symbolizing_slope.png" class="img-fluid" style="width:60.0%"></a></p>
-<p>Can’t keep up? We are at <a href="https://ucsb.maps.arcgis.com/home/item.html?id=5431b37143554f6d910baac000f61869#overview">Bike map 5</a></p>
-</section>
 </section>
 <section id="categorical-rasters---land-cover" class="level2">
 <h2 class="anchored" data-anchor-id="categorical-rasters---land-cover">Categorical Rasters - Land Cover</h2>
@@ -550,7 +526,7 @@ Note
 </div>
 <p>You can view the layer at: <a href="https://www.arcgis.com/home/item.html?id=32e2ccc6416746a9a72b4d216813f84f#overview">USA NLCD - Landcover</a></p>
 <p>While elevation is a <strong>continuous raster</strong> (values change smoothly along a numerical gradient representing a quantity), other rasters are <strong>categorical rasters</strong> (e.g., land cover classification datasets from the Living Atlas, where integer cell values represent categories such as urban development, forest, or water).</p>
-<p><a href="images/workshop2/landcover_result.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="images/workshop2/landcover_result.png" class="img-fluid" style="width:70.0%"></a></p>
+<p><a href="images/workshop2/landcover_result.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="images/workshop2/landcover_result.png" class="img-fluid" style="width:70.0%"></a></p>
 <p>Show the legend to see the category names. This is a complex, time-enabled dataset: one row for each of 41 time points.</p>
 <p><em>Instructor Note</em>: Remove from map after demonstration or turn off the layer. If you leave the layer in the map, the time slider will keep appearing.</p>
 <section id="multi-band-rasters" class="level3">
@@ -559,7 +535,7 @@ Note
 <p>For digital images, 3 ‘bands’ of wavelengths are stored separately. When the computer combines them together, we humans see something akin to what we see when we look at nature with our eyes. However, we can swap in other bandwidths of radiation, such as near infrared, or microwave, and see completely other things.</p>
 <p>The DREAM Lab hosts several satellite views of campus created by Planet Labs, a private satellite firm. Its fleet of PlanetScope satellites captures imagery in 8 bandwidth divisions of the electromagnetic spectrum. 8-band images. Let’s add one of those layers now.</p>
 <p>Its initial appearance is dark! Let us work on its visualization. Here are some good settings to use:</p>
-<p><a href="images/workshop2/wkshp2_map_5_planetscopesettings.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="images/workshop2/wkshp2_map_5_planetscopesettings.png" class="img-fluid" alt="settings as they appear in the lesson text."></a></p>
+<p><a href="images/workshop2/wkshp2_map_5_planetscopesettings.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="images/workshop2/wkshp2_map_5_planetscopesettings.png" class="img-fluid" alt="settings as they appear in the lesson text."></a></p>
 <p>Showing bands 6, 4, and 2 as Red, Green, and Blue respectively will give a good approximation of human vision. <code>Gamma</code> is a degree of adjustment which changes the mathematics of the values of pixels into ranges that match the combination of computer monitors and the human eye. Adjust this so that it appears most natural on your screen.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -590,7 +566,7 @@ Note
 </ul></li>
 </ol>
 <p>At this point your map should look something like this:</p>
-<p><a href="images/workshop2/wkshp2_map_5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="images/workshop2/wkshp2_map_5.png" class="img-fluid"></a></p>
+<p><a href="images/workshop2/wkshp2_map_5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="images/workshop2/wkshp2_map_5.png" class="img-fluid"></a></p>
 <p><strong>Time to save our map!!!</strong></p>
 <p>Can’t keep up? We are at <a href="https://ucsb.maps.arcgis.com/home/item.html?id=f2ea18346c514e77bf85ecd2984b6f2e#overview">Bike map 6</a> which includes 5 rasters.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -653,31 +629,31 @@ how external tabular data can be transformed into a geospatial layer and integra
 <ul>
 <li>Add layer from file</li>
 </ul>
-<p><a href="images/workshop2/import_csv-add.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="images/workshop2/import_csv-add.png" class="img-fluid" style="width:40.0%" alt="Unfold the Add menu"></a></p>
+<p><a href="images/workshop2/import_csv-add.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="images/workshop2/import_csv-add.png" class="img-fluid" style="width:40.0%" alt="Unfold the Add menu"></a></p>
 <ul>
 <li>Select “Your Device” and browse to the csv file you want to import</li>
 </ul>
-<p><a href="images/workshop2/import_csv-file.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="images/workshop2/import_csv-file.png" class="img-fluid" style="width:80.0%" alt="Browse or drop file"></a></p>
+<p><a href="images/workshop2/import_csv-file.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="images/workshop2/import_csv-file.png" class="img-fluid" style="width:80.0%" alt="Browse or drop file"></a></p>
 <ul>
 <li>Leave the default option “Create a hosted feature layer and add it to the map” and click Next</li>
 </ul>
-<p><a href="images/workshop2/import_csv-layer.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="images/workshop2/import_csv-layer.png" class="img-fluid" style="width:80.0%" alt="Select 'hosted feature'"></a></p>
+<p><a href="images/workshop2/import_csv-layer.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="images/workshop2/import_csv-layer.png" class="img-fluid" style="width:80.0%" alt="Select 'hosted feature'"></a></p>
 <ul>
 <li>Select the attributes you would like to import as well as rename fields as you see necessary. You can also use this step to rename any of the field. Let’s select all the fields up to “Overview” and Rename “Title” as “Name”. It is also a good practice to check that the field types are aligned with what you were expecting.</li>
 </ul>
-<p><a href="images/workshop2/import_csv-field.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="images/workshop2/import_csv-field.png" class="img-fluid" style="width:100.0%" alt="Select the attributes you want to import and rename them as needed"></a></p>
+<p><a href="images/workshop2/import_csv-field.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="images/workshop2/import_csv-field.png" class="img-fluid" style="width:100.0%" alt="Select the attributes you want to import and rename them as needed"></a></p>
 <ul>
 <li>Match the latitude and longitude information used by ArcGIS to generate the location with your data attributes.</li>
 </ul>
-<p><a href="images/workshop2/import_csv-latlong.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="images/workshop2/import_csv-latlong.png" class="img-fluid" style="width:80.0%" alt="Match the Latitude and longitude attribute from your data with the information that ArcGIS will use to create the spatial locations"></a></p>
+<p><a href="images/workshop2/import_csv-latlong.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="images/workshop2/import_csv-latlong.png" class="img-fluid" style="width:80.0%" alt="Match the Latitude and longitude attribute from your data with the information that ArcGIS will use to create the spatial locations"></a></p>
 <ul>
 <li>Save your new data layer under your user account creating a <code>ucsb_bike</code> folder if you have not one yet</li>
 </ul>
-<p><a href="images/workshop2/import_csv-save.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="images/workshop2/import_csv-save.png" class="img-fluid" style="width:80.0%" alt="Interface to Save your new layer under your account"></a></p>
+<p><a href="images/workshop2/import_csv-save.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="images/workshop2/import_csv-save.png" class="img-fluid" style="width:80.0%" alt="Interface to Save your new layer under your account"></a></p>
 <ul>
 <li>Zoom out to see the trailhead locations! Of course now we need to make it look better :)</li>
 </ul>
-<p><a href="images/workshop2/import_csv-map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="images/workshop2/import_csv-map.png" class="img-fluid" style="width:100.0%" alt="Map displaying the new imported layer about trailheads in the Santa Barbara vicinity"></a></p>
+<p><a href="images/workshop2/import_csv-map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="images/workshop2/import_csv-map.png" class="img-fluid" style="width:100.0%" alt="Map displaying the new imported layer about trailheads in the Santa Barbara vicinity"></a></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -726,7 +702,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 </div>
 </div>
 <p>In the end, you should have a legend similar to the following:</p>
-<p><a href="images/workshop2/w2_trailhead_legend.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="images/workshop2/w2_trailhead_legend.png" class="img-fluid" style="width:30.0%" alt="Legend for trailheads with color ranging from yellow - green for easy moderate to red purple for harder ones"></a></p>
+<p><a href="images/workshop2/w2_trailhead_legend.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="images/workshop2/w2_trailhead_legend.png" class="img-fluid" style="width:30.0%" alt="Legend for trailheads with color ranging from yellow - green for easy moderate to red purple for harder ones"></a></p>
 <hr>
 </section>
 </section>
@@ -756,7 +732,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 <p>We noticed that some locations of trailhead on the Goleta Beach Park, east of campus, are in the ocean. This is probably due to some imprecision of the GPS measurements. We thus want to move those points back to the beach</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_trailhead_ocean.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26" title="Trailheads in ocean (red dots) that we would like to move back to the shore (sand dots)"><img src="images/workshop2/w2_trailhead_ocean.png" class="img-fluid figure-img" style="width:90.0%" alt="Trailheads in ocean (red dots) that we would like to move back to the shore (sand dots)"></a></p>
+<p><a href="images/workshop2/w2_trailhead_ocean.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="Trailheads in ocean (red dots) that we would like to move back to the shore (sand dots)"><img src="images/workshop2/w2_trailhead_ocean.png" class="img-fluid figure-img" style="width:90.0%" alt="Trailheads in ocean (red dots) that we would like to move back to the shore (sand dots)"></a></p>
 <figcaption>Trailheads in ocean (red dots) that we would like to move back to the shore (sand dots)</figcaption>
 </figure>
 </div>
@@ -768,7 +744,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 <p>This should open the Editor panel on the right of your map</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_editor_panel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27" title="Feature layer Editor panel"><img src="images/workshop2/w2_editor_panel.png" class="img-fluid figure-img" style="width:40.0%" alt="Feature layer Editor panel"></a></p>
+<p><a href="images/workshop2/w2_editor_panel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="Feature layer Editor panel"><img src="images/workshop2/w2_editor_panel.png" class="img-fluid figure-img" style="width:40.0%" alt="Feature layer Editor panel"></a></p>
 <figcaption>Feature layer Editor panel</figcaption>
 </figure>
 </div>
@@ -779,7 +755,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_edit-select_tool.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="images/workshop2/w2_edit-select_tool.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%" alt="Select by Point tool"></a></p>
+<p><a href="images/workshop2/w2_edit-select_tool.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="images/workshop2/w2_edit-select_tool.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%" alt="Select by Point tool"></a></p>
 </figure>
 </div>
 <ol start="2" type="1">
@@ -787,7 +763,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_edit-selected_point.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img src="images/workshop2/w2_edit-selected_point.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%" alt="Trailhead in the ocean selected"></a></p>
+<p><a href="images/workshop2/w2_edit-selected_point.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="images/workshop2/w2_edit-selected_point.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%" alt="Trailhead in the ocean selected"></a></p>
 </figure>
 </div>
 <ol start="3" type="1">
@@ -796,7 +772,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_edit-moved_point.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="images/workshop2/w2_edit-moved_point.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%" alt="Trailhead location moved to the beach"></a></p>
+<p><a href="images/workshop2/w2_edit-moved_point.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="images/workshop2/w2_edit-moved_point.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%" alt="Trailhead location moved to the beach"></a></p>
 </figure>
 </div>
 <p>You have edited the layer!</p>
@@ -845,7 +821,7 @@ how external tabular data can be transformed into a geospatial layer and integra
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_edit-add_point.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="images/workshop2/w2_edit-add_point.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Add new feature point next to the UCSB Marine lab"></a></p>
+<p><a href="images/workshop2/w2_edit-add_point.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="images/workshop2/w2_edit-add_point.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Add new feature point next to the UCSB Marine lab"></a></p>
 </figure>
 </div>
 <p>Make sure to get out of the <code>Create features</code> mode before clicking again on the map!</p>
@@ -888,7 +864,7 @@ Note
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_values-table.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32" title="Attribute table with the newly entered values"><img src="images/workshop2/w2_values-table.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Attribute table with the newly entered values"></a></p>
+<p><a href="images/workshop2/w2_values-table.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Attribute table with the newly entered values"><img src="images/workshop2/w2_values-table.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Attribute table with the newly entered values"></a></p>
 </figure>
 </div>
 <figcaption>Attribute table with the newly entered values</figcaption>
@@ -908,7 +884,7 @@ Note
 <p>Here is an example of using the field calculator to select trails that has been added by users:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/workshop2/w2_field_calculator.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="images/workshop2/w2_field_calculator.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Example of using the field calculator showing the preview of a query"></a></p>
+<p><a href="images/workshop2/w2_field_calculator.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="images/workshop2/w2_field_calculator.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Example of using the field calculator showing the preview of a query"></a></p>
 </figure>
 </div>
 </div>
@@ -926,19 +902,19 @@ Note
 <ul>
 <li>Once in the My content view, locate and click on the spatial trailhead layer you imported from the CSV file to go to the Overview page of that layer.</li>
 </ul>
-<p><a href="images/workshop2/export-overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="images/workshop2/export-overview.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer of Santa Barbara County trailheads."></a></p>
+<p><a href="images/workshop2/export-overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="images/workshop2/export-overview.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer of Santa Barbara County trailheads."></a></p>
 <ul>
 <li>Unfold the menu on the right completely, select Export data, and choose the GeoJSON format.</li>
 </ul>
-<p><a href="images/workshop2/export-overview_uncollapsed.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img src="images/workshop2/export-overview_uncollapsed.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer of Santa Barbara County trailheads with the option menu on the right uncollapsed and showing the Export Data option"></a></p>
+<p><a href="images/workshop2/export-overview_uncollapsed.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img src="images/workshop2/export-overview_uncollapsed.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer of Santa Barbara County trailheads with the option menu on the right uncollapsed and showing the Export Data option"></a></p>
 <ul>
 <li>On the next window, leave the default options and choose your ucsb_bike folder as location. Click on Export. Note that exporting data can take some time, so be patient :)</li>
 </ul>
-<p><a href="images/workshop2/export-geojson.png" class="lightbox" data-gallery="quarto-lightbox-gallery-36"><img src="images/workshop2/export-geojson.png" class="img-fluid" style="width:50.0%" alt="Wizard page to export a geojson file: title, Folder location, Categories, Tags and Summary are the available options"></a></p>
+<p><a href="images/workshop2/export-geojson.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="images/workshop2/export-geojson.png" class="img-fluid" style="width:50.0%" alt="Wizard page to export a geojson file: title, Folder location, Categories, Tags and Summary are the available options"></a></p>
 <ul>
 <li>Once the export is completed, you should automatically be redirected to the Overview page of this new dataset. This time, Download should be available in the menu on the right side of the page. Click on it and select a location on your local computer and a filename.</li>
 </ul>
-<p><a href="images/workshop2/export-download.png" class="lightbox" data-gallery="quarto-lightbox-gallery-37"><img src="images/workshop2/export-download.png" class="img-fluid" style="width:100.0%" alt="Overview page for the newly created geojson layer. The menu on the right has now the Download option available"></a></p>
+<p><a href="images/workshop2/export-download.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="images/workshop2/export-download.png" class="img-fluid" style="width:100.0%" alt="Overview page for the newly created geojson layer. The menu on the right has now the Download option available"></a></p>
 </section>
 <section id="completing-the-story" class="level2">
 <h2 class="anchored" data-anchor-id="completing-the-story">Completing the Story</h2>
@@ -961,7 +937,7 @@ Note
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Find an area with especially steep roads and draw a purple annotation box around it.</p>
-<p><a href="images/workshop2/w2_potential_final_map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-38"><img src="images/workshop2/w2_potential_final_map.png" class="img-fluid" style="width:100.0%" alt="Potential final map shoing the slope in grayscale,  trailheads in color coded dots and the bikable roads in blue"></a></p>
+<p><a href="images/workshop2/w2_potential_final_map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img src="images/workshop2/w2_potential_final_map.png" class="img-fluid" style="width:100.0%" alt="Potential final map shoing the slope in grayscale,  trailheads in color coded dots and the bikable roads in blue"></a></p>
 </div>
 </div>
 </div>
@@ -979,11 +955,11 @@ Note
 <li><strong>Slope Calculation</strong>: Use raster analysis tools to calculate a slope raster from the DEM, expressing terrain steepness in degrees or percent rise.</li>
 <li><strong>Zonal Statistics as Table</strong>: With the slope raster and the road network loaded, run <strong>Raster Analysis &gt; Zonal Statistics as Table</strong> to compute summary statistics (such as the maximum or mean slope) for each road line.</li>
 </ol>
-<p><a href="images/workshop2/create_max_slope_table.png" class="lightbox" data-gallery="quarto-lightbox-gallery-39"><img src="images/workshop2/create_max_slope_table.png" class="img-fluid"></a></p>
+<p><a href="images/workshop2/create_max_slope_table.png" class="lightbox" data-gallery="quarto-lightbox-gallery-36"><img src="images/workshop2/create_max_slope_table.png" class="img-fluid"></a></p>
 <ol start="3" type="1">
 <li><strong>Joining Statistics to Roads</strong>: The zonal statistics tool outputs a standalone data table. To visualize these slope measurements on the map, join the table back to the road vector layer using <code>Analysis &gt; Tools &gt; Summarize data &gt; Join Features</code> , matching on a common identifier such as <code>OBJECTID</code> (which is often hidden by default).</li>
 </ol>
-<p><a href="images/workshop2/roads_over_slope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-40"><img src="images/workshop2/roads_over_slope.png" class="img-fluid"></a></p>
+<p><a href="images/workshop2/roads_over_slope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-37"><img src="images/workshop2/roads_over_slope.png" class="img-fluid"></a></p>
 <ol start="4" type="1">
 <li>Once joined, roads can be symbolized by slope steepness, allowing us to pinpoint the steepest hill climbs for our ride!</li>
 </ol>
