@@ -25,15 +25,13 @@ reinforcement like we try to make the Unix Shell?
 
 ## Flavors of data analysis:
 
+-   raster calculations
 -   buffering
 -   interpolation
 -   zonal statistics
--   raster calculations
 -   spatial analysis
 
-### Raster calculations
-
-### Calculated Raster Data: Slope
+### Raster calculations: Slope
 
 You can also perform calculations to turn a DEM into a slope layer. We
 already made this slope layer for you as it can be a computing intensive
