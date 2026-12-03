@@ -864,8 +864,12 @@ Here are a few tips on how to get started:
 Find an area with especially steep roads and draw a purple annotation
 box around it.
 
-![](images/workshop2/w2_potential_final_map.png){fig-alt="Potential final map shoing the slope in grayscale,  trailheads in color coded dots and the bikable roads in blue"
-width="100%"}
+
+<!-- custom element from arcgis online  -->
+
+<arcgis-embedded-map style="height:600px;width:700px;" item-id="2fabb20d27604f97b868c5fb2a12927c" theme="light" heading-enabled legend-enabled information-enabled time-bar-enabled center="-119.86022353540515,34.44231873485561"scale="72223.819286" portal-url="https://ucsb.maps.arcgis.com"></arcgis-embedded-map>
+
+
 :::
 
 ## Preview for Workshop 3: Looking Ahead to Spatial Analysis
