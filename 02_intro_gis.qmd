@@ -114,12 +114,6 @@ Our odd-looking finished map features:
 -   bus stops
 -   a base layer highlight the coastline
 
-You should also be able to interact with the final map below:
-
-<!-- custom element from arcgis online  -->
-
-<arcgis-embedded-map style="height:600px;width:700px;" item-id="2fabb20d27604f97b868c5fb2a12927c" theme="light" heading-enabled legend-enabled information-enabled time-bar-enabled center="-119.86022353540515,34.44231873485561"scale="72223.819286" portal-url="https://ucsb.maps.arcgis.com"></arcgis-embedded-map>
-
 ## Raster vs Vector Data
 
 Geographic data generally falls into two primary models: **vector** and
@@ -858,19 +852,15 @@ Here are a few tips on how to get started:
 -   Setting the raster layers to re-draw their symbology based on the
     extent of the current map can be confusing
 
-::: {.callout-tip collapse="true"}
-## Final Challenge: Where are the steepest roads on which to to cycle?
-
-Find an area with especially steep roads and draw a purple annotation
-box around it.
-:::
-
 <!-- custom element from arcgis online  -->
 
 <arcgis-embedded-map style="height:600px;width:700px;" item-id="2fabb20d27604f97b868c5fb2a12927c" theme="light" heading-enabled legend-enabled information-enabled time-bar-enabled center="-119.86022353540515,34.44231873485561"scale="72223.819286" portal-url="https://ucsb.maps.arcgis.com"></arcgis-embedded-map>
 
+You should also be able to interact with the final map below:
 
+<!-- custom element from arcgis online  -->
 
+<arcgis-embedded-map style="height:600px;width:700px;" item-id="2fabb20d27604f97b868c5fb2a12927c" theme="light" heading-enabled legend-enabled information-enabled time-bar-enabled center="-119.86022353540515,34.44231873485561"scale="72223.819286" portal-url="https://ucsb.maps.arcgis.com"></arcgis-embedded-map>
 
 ## Preview for Workshop 3: Looking Ahead to Spatial Analysis
 
