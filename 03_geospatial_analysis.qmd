@@ -80,7 +80,7 @@ Can't keep up? We are at [Bike map
 5](https://ucsb.maps.arcgis.com/home/item.html?id=5431b37143554f6d910baac000f61869#overview)
 
 ::: {.callout-tip collapse="true"}
-##Challenge: Where are the steepest roads on which to to cycle?
+## Challenge: Where are the steepest roads on which to to cycle?
 
 Find an area with especially steep roads and draw a purple annotation
 box around it.
