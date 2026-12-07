@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-8b4c91e038287a4550e99eaaa3ddcee6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-074ed923d46ec98054523ea528aca15d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ce518b11788c9d82f75d7f4339f1120f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -892,26 +892,27 @@ Note
 </section>
 <section id="exporting-data" class="level2">
 <h2 class="anchored" data-anchor-id="exporting-data">Exporting Data</h2>
-<p>At some point in your analysis, you might want to also download the data in addition to your map, for example, to move to a scripted environment such as R and Python to conduct statistical analysis. This is a multi-step process: first, you will have to export the feature layer in a downloadable format; then you will be able to download this layer to your local computer.</p>
+<p>At some point in your analysis, you might want to download data to your local machine—for example, to work in desktop GIS software such as QGIS or ArcGIS Pro, or in a scripted environment such as R or Python. Exporting our roads layer as a shapefile now will set us up well for the analysis workflows coming in Lesson 3.</p>
+<p>This is a multi-step process: first, you export the feature layer into a downloadable format (such as a Shapefile); then you download the resulting dataset to your local computer.</p>
 <p>You can not export a layer from the Map Viewer, you will need to first return to the “My Content” view.</p>
 <p>=&gt; <strong>Time to save our map!!!</strong></p>
 <p>You can do this by using the “Burger” menu at the top-left of your Map view and selecting Content.</p>
 <ul>
-<li>Once in the My content view, locate and click on the spatial trailhead layer you imported from the CSV file to go to the Overview page of that layer.</li>
+<li>Once in the My Content view, locate and click on your roads layer (<code>SantaBarbara_Merged_roads</code>) to go to the Overview page of that layer.</li>
 </ul>
-<p><a href="images/workshop2/export-overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="images/workshop2/export-overview.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer of Santa Barbara County trailheads."></a></p>
+<p><a href="images/workshop2/export-overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="images/workshop2/export-overview.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer."></a></p>
 <ul>
-<li>Unfold the menu on the right completely, select Export data, and choose the GeoJSON format.</li>
+<li>Unfold the menu on the right completely, select Export data, and choose <strong>Export to shapefile</strong>.</li>
 </ul>
-<p><a href="images/workshop2/export-overview_uncollapsed.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img src="images/workshop2/export-overview_uncollapsed.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer of Santa Barbara County trailheads with the option menu on the right uncollapsed and showing the Export Data option"></a></p>
+<p><a href="images/workshop2/export-overview_uncollapsed.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img src="images/workshop2/export-overview_uncollapsed.png" class="img-fluid" style="width:100.0%" alt="Overview page for the feature layer with the option menu on the right uncollapsed and showing the Export Data option"></a></p>
 <ul>
-<li>On the next window, leave the default options and choose your ucsb_bike folder as location. Click on Export. Note that exporting data can take some time, so be patient :)</li>
+<li>On the next window, specify the title and export settings, and choose your <code>ucsb_bike</code> folder as the location. Click on Export. Note that exporting data can take some time, so be patient :)</li>
 </ul>
-<p><a href="images/workshop2/export-geojson.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="images/workshop2/export-geojson.png" class="img-fluid" style="width:50.0%" alt="Wizard page to export a geojson file: title, Folder location, Categories, Tags and Summary are the available options"></a></p>
+<p><a href="images/workshop2/export-geojson.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="images/workshop2/export-geojson.png" class="img-fluid" style="width:50.0%" alt="Wizard page to export data: title, Folder location, Categories, Tags and Summary are the available options"></a></p>
 <ul>
-<li>Once the export is completed, you should automatically be redirected to the Overview page of this new dataset. This time, Download should be available in the menu on the right side of the page. Click on it and select a location on your local computer and a filename.</li>
+<li>Once the export is completed, you should automatically be redirected to the Overview page of this new dataset. This time, Download should be available in the menu on the right side of the page. Click on it and select a location on your local computer to save the file. Note that shapefiles download as a <code>.zip</code> archive containing the shapefile components (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code>), which will be ready for use in Lesson 3 (where you will import it as <code>sb_roads_w_slopes_yourinitials</code>, replacing <code>yourinitials</code> with your own initials)!</li>
 </ul>
-<p><a href="images/workshop2/export-download.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="images/workshop2/export-download.png" class="img-fluid" style="width:100.0%" alt="Overview page for the newly created geojson layer. The menu on the right has now the Download option available"></a></p>
+<p><a href="images/workshop2/export-download.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="images/workshop2/export-download.png" class="img-fluid" style="width:100.0%" alt="Overview page for the newly created layer. The menu on the right has now the Download option available"></a></p>
 </section>
 <section id="completing-the-story" class="level2">
 <h2 class="anchored" data-anchor-id="completing-the-story">Completing the Story</h2>

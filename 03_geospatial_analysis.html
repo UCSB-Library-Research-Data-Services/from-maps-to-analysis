@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-8b4c91e038287a4550e99eaaa3ddcee6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-074ed923d46ec98054523ea528aca15d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ce518b11788c9d82f75d7f4339f1120f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,6 +75,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -128,10 +157,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#ago-layers-vs.-local-layers" id="toc-ago-layers-vs.-local-layers" class="nav-link active" data-scroll-target="#ago-layers-vs.-local-layers">AGO layers vs.&nbsp;local layers</a></li>
+  <li><a href="#ago-layers-vs.-local-layers" id="toc-ago-layers-vs.-local-layers" class="nav-link active" data-scroll-target="#ago-layers-vs.-local-layers">AGO layers vs.&nbsp;local layers</a>
+  <ul class="collapse">
+  <li><a href="#importing-the-roads-shapefile" id="toc-importing-the-roads-shapefile" class="nav-link" data-scroll-target="#importing-the-roads-shapefile">Importing the Roads Shapefile</a></li>
+  <li><a href="#exploring-the-attribute-table" id="toc-exploring-the-attribute-table" class="nav-link" data-scroll-target="#exploring-the-attribute-table">Exploring the Attribute Table</a></li>
+  <li><a href="#zonal-statistics-by-table-on-the-slope-layer" id="toc-zonal-statistics-by-table-on-the-slope-layer" class="nav-link" data-scroll-target="#zonal-statistics-by-table-on-the-slope-layer">Zonal Statistics by Table on the Slope Layer</a></li>
+  </ul></li>
   <li><a href="#flavors-of-data-analysis" id="toc-flavors-of-data-analysis" class="nav-link" data-scroll-target="#flavors-of-data-analysis">Flavors of data analysis:</a>
   <ul class="collapse">
-  <li><a href="#raster-calculations-slope" id="toc-raster-calculations-slope" class="nav-link" data-scroll-target="#raster-calculations-slope">Raster calculations: Slope</a></li>
+  <li><a href="#how-did-we-make-that-slope-raster-layer" id="toc-how-did-we-make-that-slope-raster-layer" class="nav-link" data-scroll-target="#how-did-we-make-that-slope-raster-layer">How did we make that slope raster layer?</a></li>
   <li><a href="#buffering" id="toc-buffering" class="nav-link" data-scroll-target="#buffering">Buffering</a></li>
   <li><a href="#another" id="toc-another" class="nav-link" data-scroll-target="#another">another</a></li>
   </ul></li>
@@ -170,8 +204,111 @@ ul.task-list li input[type="checkbox"] {
 <p>Stay tuned to find out!</p>
 <section id="ago-layers-vs.-local-layers" class="level2">
 <h2 class="anchored" data-anchor-id="ago-layers-vs.-local-layers">AGO layers vs.&nbsp;local layers</h2>
-<p>Keeping track of where the data underlying layers is located is challenging even for advanced geospatial analysts.</p>
+<p>Keeping track of where the data underlying layers is located is challenging even for advanced geospatial analysts. At the end of Lesson 2, we exported our roads layer to a shapefile on our local computer to prepare for local GIS analysis workflows.</p>
 <p>– Will this session turn out to be very much a ‘where are my files’ reinforcement like we try to make the Unix Shell?</p>
+<section id="importing-the-roads-shapefile" class="level3">
+<h3 class="anchored" data-anchor-id="importing-the-roads-shapefile">Importing the Roads Shapefile</h3>
+<p>To work with our roads data in this session, we import the shapefile we downloaded at the end of Lesson 2:</p>
+<ol type="1">
+<li>In the Map Viewer, click <strong>Add</strong> &gt; <strong>Upload file</strong> (or <strong>Add layer from file</strong>).</li>
+<li>Select the downloaded shapefile <code>.zip</code> archive from your computer.</li>
+<li>When naming the imported layer, make sure to name it: <code>sb_roads_w_slopes_yourinitials</code> where <code>yourinitials</code> is replaced by your own initials (for example, <code>sb_roads_w_slopes_jb</code>).</li>
+</ol>
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Map Viewer 'Upload file' / 'Add layer from file' dialog with the downloaded roads shapefile (.zip) selected and layer named 'sb_roads_w_slopes_yourinitials' -->
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Unique Layer Names
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Remember that layers must have unique names across the organization in ArcGIS Online. Using <code>sb_roads_w_slopes_yourinitials</code> with your own initials ensures your layer does not conflict with other learners.</p>
+</div>
+</div>
+</section>
+<section id="exploring-the-attribute-table" class="level3">
+<h3 class="anchored" data-anchor-id="exploring-the-attribute-table">Exploring the Attribute Table</h3>
+<p>Once your layer is added to the map, let’s explore the underlying data:</p>
+<ol type="1">
+<li>Select <code>sb_roads_w_slopes_yourinitials</code> in the <strong>Layers</strong> pane.</li>
+<li>Open the attribute table by clicking the <strong>Table</strong> icon on the right-hand toolbar (or click the three dots on the layer and select <strong>Show table</strong>).</li>
+<li>Browse through the table to inspect the attributes. You’ll see dozens of fields describing the street network—such as road classifications, surfaces, speed limits, and identifiers.</li>
+<li>To declutter your view, click the column visibility settings (<strong>Show/hide columns</strong> icon in the table toolbar) and turn off the irrelevant columns that we won’t need for our route analysis, keeping key identifiers like <code>OBJECTID</code> and road <code>name</code>.</li>
+</ol>
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: The attribute table for 'sb_roads_w_slopes_yourinitials' open at the bottom of Map Viewer, showing the 'Show/hide columns' menu with unnecessary road attributes toggled off and key fields (OBJECTID, name) visible -->
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Looking for Slope Values?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We are going to be analyzing <strong>max slope</strong> and <strong>mean slope</strong> for each road segment to identify steep bike climbs—<strong>but they aren’t in this table yet!</strong></p>
+<p>Currently, this layer only holds baseline road attributes. In the next step, we will run <strong>Zonal Statistics by Table</strong> on the slope layer to calculate summary statistics (including max and mean slope) across each road segment and generate a new feature data layer containing these attributes.</p>
+</div>
+</div>
+</section>
+<section id="zonal-statistics-by-table-on-the-slope-layer" class="level3">
+<h3 class="anchored" data-anchor-id="zonal-statistics-by-table-on-the-slope-layer">Zonal Statistics by Table on the Slope Layer</h3>
+<p>To calculate slope statistics along each road segment, we need our slope raster. If you haven’t already, add the <code>SantaBarbara_slope</code> layer to your map (by searching your organization or the workshop group).</p>
+<p>Now we will use the <strong>Zonal Statistics by Table</strong> tool to calculate summary slope statistics for every road feature:</p>
+<ol type="1">
+<li>Open the <strong>Analysis</strong> panel, go to <strong>Raster analysis</strong>, and select <strong>Zonal Statistics as Table</strong> (or search for <strong>Zonal Statistics by Table</strong>).</li>
+<li><strong>Input zone raster or features</strong>: Choose your imported roads layer (<code>sb_roads_w_slopes_yourinitials</code>).</li>
+<li><strong>Zone field</strong>: Select <code>OBJECTID</code>, the unique identifier for each road segment.</li>
+<li><strong>Input value raster</strong>: Select <code>SantaBarbara_slope</code>.</li>
+<li><strong>Statistic type</strong>: Select the statistics you wish to calculate—specifically <strong>Maximum</strong> and <strong>Mean</strong> (or <strong>All</strong>).</li>
+<li><strong>Output name</strong>: Provide a name for the new layer, such as <code>sb_roads_slope_stats_yourinitials</code>.</li>
+<li>Click <strong>Run</strong> to execute the analysis and create a new feature data layer with the newly calculated slope attributes attached.</li>
+</ol>
+<!-- GRAPHIC TO UPDATE: images/workshop2/create_max_slope_table.png -->
+<!-- Needs update: Currently shows Workshop 2 layer 'SantaBarbara_Merged_roads' and output table 'Max_Slope_Line_Segments'. Re-capture showing:
+     - Input zone raster or features: 'sb_roads_w_slopes_yourinitials'
+     - Zone field: 'OBJECTID'
+     - Input value raster: 'SantaBarbara_slope'
+     - Statistic type: 'Maximum' and 'Mean' (or 'All')
+     - Output name: 'sb_roads_slope_stats_yourinitials' -->
+<p><img src="images/workshop2/create_max_slope_table.png" class="img-fluid" style="width:60.0%" alt="Zonal Statistics as Table analysis tool settings"></p>
+<section id="what-attributes-does-arcgis-online-add-by-itself" class="level4">
+<h4 class="anchored" data-anchor-id="what-attributes-does-arcgis-online-add-by-itself">What Attributes Does ArcGIS Online Add by Itself?</h4>
+<p>Open the attribute table of your newly created feature layer. In addition to the original road properties, notice the attributes that ArcGIS Online computes and adds by itself:</p>
+<ul>
+<li><code>ZONE_CODE</code>: The identifier matching each road segment’s original <code>OBJECTID</code>.</li>
+<li><code>COUNT</code>: The number of raster cells covered by or intersecting the road segment.</li>
+<li><code>AREA</code>: The geographic surface area of the raster cells in that zone.</li>
+<li><code>MIN</code>: The minimum slope value found along the road segment.</li>
+<li><code>MAX</code>: The maximum slope value encountered along the segment.</li>
+<li><code>RANGE</code>: The difference between the maximum and minimum slope (<code>MAX - MIN</code>).</li>
+<li><code>MEAN</code>: The average slope value calculated across all pixels along the road segment.</li>
+<li><code>STD</code>: The standard deviation of the slope values along the line.</li>
+</ul>
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Attribute table of the new zonal statistics feature layer displaying auto-generated columns (ZONE_CODE, COUNT, AREA, MIN, MAX, RANGE, MEAN, STD) alongside road features -->
+</section>
+<section id="the-results-are-not-going-to-be-great-a-big-surprise" class="level4">
+<h4 class="anchored" data-anchor-id="the-results-are-not-going-to-be-great-a-big-surprise">The Results Are Not Going to Be Great: A Big Surprise!</h4>
+<p>Now, let’s explore these newly calculated slope values. Open the attribute table, sort descending by <code>MAX</code> slope, or symbolize the roads by slope steepness to identify where the hardest climbs are.</p>
+<p>As you look at the values, you’ll quickly realize that <strong>the results are not going to be great!</strong></p>
+<p>In fact, some of the highest maximum slopes—showing steep inclines of 50°, 60°, or more—are not located up in the rugged Santa Ynez foothills where you’d expect them. Instead, they appear on completely flat coastal streets right next to campus.</p>
+<p>There is a big surprise: <strong>in Isla Vista, the students are climbing the trees!</strong></p>
+<p>How did flat coastal roads end up with such extreme slope values?</p>
+<ul>
+<li><strong>DSM vs.&nbsp;DTM</strong>: Remember the distinction between elevation models? A bare-earth <strong>Digital Terrain Model (DTM)</strong> measures only ground elevation, stripping away vegetation and structures. In contrast, our elevation data is derived from LiDAR processed as a <strong>Digital Surface Model (DSM)</strong>, which captures the first reflective surface returned—including tree canopies, utility poles, and building rooftops.</li>
+<li>To enter Isla Vista, you pass through the row of dense, mature street eucalytis trees lining and overhanging the border between campus and IV. When the slope raster was calculated from the DSM, any elevation jump from the street pavement to the top of a 40-foot eucalyptus or oak tree was recorded as a nearly vertical cliff!</li>
+<li>When Zonal Statistics sampled the slope raster across each road line, those overhanging tree-canopy pixels were included in the road zone, driving the <code>MAX</code> slope value through the roof. So according to our data, students biking through Isla Vista are climbing the trees!</li>
+</ul>
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Map view zoomed into Isla Vista streets symbolized by MAX slope (with legend/popups), showing flat coastal streets displaying extreme slope values due to tree canopies ('students climbing the trees') -->
+</section>
+</section>
 </section>
 <section id="flavors-of-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="flavors-of-data-analysis">Flavors of data analysis:</h2>
@@ -182,14 +319,24 @@ ul.task-list li input[type="checkbox"] {
 <li>zonal statistics</li>
 <li>spatial analysis</li>
 </ul>
-<section id="raster-calculations-slope" class="level3">
-<h3 class="anchored" data-anchor-id="raster-calculations-slope">Raster calculations: Slope</h3>
-<p>You can also perform calculations to turn a DEM into a slope layer. We already made this slope layer for you as it can be a computing intensive task. This is another continuous dataset. You can call it derivative data.</p>
-<p>We will learn how it was made in workshop 3, but for now we will use it to examine, with our eyes, where the steepest bike routes up into our foothills are. Add this raster layer by searching for <code>SantaBarbara_slope</code> within the UCSB organization or navigating to our group:</p>
+<section id="how-did-we-make-that-slope-raster-layer" class="level3">
+<h3 class="anchored" data-anchor-id="how-did-we-make-that-slope-raster-layer">How did we make that slope raster layer?</h3>
+<p>The slope layer (<code>SantaBarbara_slope</code>) is a continuous <strong>derivative raster</strong> dataset—meaning it was calculated mathematically from an existing dataset rather than measured directly as raw data.</p>
+<p>Specifically, this slope raster was generated from our regional Digital Elevation Model (<code>ucsb_local_dem</code>), which originated from high-resolution USGS 3D Elevation Program (3DEP) LiDAR surveys:</p>
+<ol type="1">
+<li><strong>The Slope Algorithm</strong>: To calculate slope, GIS software passes a moving 3×3 cell window across the elevation grid. For each cell, the algorithm calculates the maximum rate of change in elevation over horizontal distance relative to its eight neighboring cells, determining the steepest downhill gradient.</li>
+<li><strong>Units of Measurement</strong>: Slope can be expressed in <strong>degrees of incline</strong> (from 0° for flat ground up to 90° for a vertical cliff) or as <strong>percent rise</strong> (rise over run <span class="math inline">\(\times\)</span> 100, where a 45° slope equals 100%). Our <code>SantaBarbara_slope</code> layer is measured in degrees.</li>
+<li><strong>Why We Pre-calculated It</strong>: Running raster surface analysis tools across a high-resolution LiDAR grid spanning the entire Santa Barbara coastal plain and Santa Ynez foothills is computationally intensive and consumes ArcGIS Online service credits. To keep our workshop fast and accessible, we pre-calculated <code>SantaBarbara_slope</code> using the Raster Analysis <strong>Slope</strong> tool and shared it through our UCSB organization and workshop group.</li>
+<li><strong>Data Provenance &amp; Surface Artifacts</strong>: Because the underlying DEM was processed as a Digital Surface Model (DSM) rather than a bare-earth Digital Terrain Model (DTM), the slope algorithm treated every vertical step from ground level to building rooftops and tree crowns as steep terrain. This explains why tree-lined streets in neighborhoods like Isla Vista inherited those extreme slope values in this derivative layer!</li>
+</ol>
+<!-- GRAPHIC TO UPDATE: images/workshop2/roads_over_slope.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update to a Lesson 3 screenshot showing the SantaBarbara_slope raster underlying the updated road network (sb_roads_w_slopes_yourinitials). -->
 <p><img src="images/workshop2/roads_over_slope.png" class="img-fluid"></p>
 <p>Let’s use another stretched raster style, with the <code>Spectrum full light</code> color scheme.</p>
 <p><strong>POP QUIZ:</strong> Using the slope layer, zoom in to campus. Adjust the stretch style options so that you can clearly see the buildings and cliffs.</p>
 <p>What does this tell you was INCORRECT when we defined our DEM as a DTM versus a DSM? Is our DEM a bare-earth model or a topmost-surface model?</p>
+<!-- GRAPHIC TO UPDATE: images/workshop2/slope.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update with a high-resolution zoom into campus/Isla Vista demonstrating the DSM slope artifacts (buildings, sharp cliffs, and tree crowns clearly visible in the raster). -->
 <p><img src="images/workshop2/slope.png" class="img-fluid"></p>
 <p>Re-symbolize your slope layer to a color scheme that makes sense to you. Look up into the foothills. Which paths look steepest for our theoretical bike ride?</p>
 <p>Make a copy of the DEM and have both classed and stretched versions on your map.</p>
@@ -200,10 +347,12 @@ ul.task-list li input[type="checkbox"] {
 <li>DEM Stretched</li>
 <li>DEM Classed</li>
 </ul>
+<!-- GRAPHIC TO UPDATE: images/workshop2/symbolizing_slope.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update screenshot of the Layers pane showing the renamed layers: Slope, DEM Stretched, DEM Classed, and sb_roads_w_slopes_yourinitials. -->
 <p><img src="images/workshop2/symbolizing_slope.png" class="img-fluid" style="width:60.0%"></p>
 <p>Can’t keep up? We are at <a href="https://ucsb.maps.arcgis.com/home/item.html?id=5431b37143554f6d910baac000f61869#overview">Bike map 5</a></p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -212,9 +361,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Find an area with especially steep roads and draw a purple annotation box around it.</p>
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Example challenge solution showing a purple annotation box drawn around the steepest roads in the Santa Ynez foothills (e.g., Gibraltar Road / Painted Cave). -->
 </div>
 </div>
 </div>
@@ -230,6 +381,10 @@ ul.task-list li input[type="checkbox"] {
 <li>highlight any intersection with areas where there are large numbers of very steep pixels nearby.</li>
 <li>Cutting a raster to a mask is called <code>nibbling</code></li>
 </ol>
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Buffer tool configuration panel showing 30-meter buffer distance around streets and output layer named 'sb_yourinitials_roads_buffer' -->
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Map view displaying the resulting 30m buffer zones overlaid on the slope raster, highlighting intersections with high-slope pixels nearby -->
 </section>
 <section id="another" class="level3">
 <h3 class="anchored" data-anchor-id="another">another</h3>
@@ -254,9 +409,13 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Azimuth</strong>: The compass direction from which the illumination source (the sun) originates, measured in degrees clockwise from north (0° = North, 90° = East, 180° = South, 270° = West). In cartography, the sun is traditionally positioned in the northwest (315°) or west (270°) to match how the human brain interprets light and shadow, preventing an optical illusion known as “relief inversion” where mountains appear as valleys. For our map, we position the light source from the west.</li>
 <li><strong>Altitude</strong>: The angle of the sun above the horizon, measured from 0° (level with the horizon at sunrise/sunset) to 90° (directly overhead at solar noon). A lower altitude (e.g., 30°–45°, typical of low winter sun) produces longer, more dramatic shadows that accentuate ridge lines, canyons, and valleys.</li>
 </ul>
+<!-- GRAPHIC TO UPDATE: images/workshop2/relief_options.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Re-capture relief / hillshade settings panel (Azimuth 270°, Altitude 35°) in the context of the Workshop 3 workspace. -->
 <p><img src="images/workshop2/relief_options.png" class="img-fluid"></p>
 <p>We can adjust those angles to show the sun in the morning or evening here in Santa Barbara.</p>
 <p>Adjust the transparency of the top colored elevation layer so the shaded relief beneath shows through, creating an illuminated 3D terrain effect under our roads.</p>
+<!-- GRAPHIC TO UPDATE: images/workshop2/western_light.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update hillshade composite map showing the colored DEM blended over shaded relief with the updated Workshop 3 road network. -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/workshop2/western_light.png" class="img-fluid figure-img" alt="A rainbow colored hillshaded map with roads showing the software interface"></p>
