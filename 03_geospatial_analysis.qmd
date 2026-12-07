@@ -18,10 +18,110 @@ Stay tuned to find out!
 ## AGO layers vs. local layers
 
 Keeping track of where the data underlying layers is located is
-challenging even for advanced geospatial analysts.
+challenging even for advanced geospatial analysts. At the end of
+Lesson 2, we exported our roads layer to a shapefile on our local
+computer to prepare for local GIS analysis workflows.
 
 – Will this session turn out to be very much a ‘where are my files’
 reinforcement like we try to make the Unix Shell?
+
+### Importing the Roads Shapefile
+
+To work with our roads data in this session, we import the shapefile we
+downloaded at the end of Lesson 2:
+
+1.  In the Map Viewer, click **Add** \> **Upload file** (or **Add layer from file**).
+2.  Select the downloaded shapefile `.zip` archive from your computer.
+3.  When naming the imported layer, make sure to name it:
+    `sb_roads_w_slopes_yourinitials`
+    where `yourinitials` is replaced by your own initials (for example, `sb_roads_w_slopes_jb`).
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Map Viewer 'Upload file' / 'Add layer from file' dialog with the downloaded roads shapefile (.zip) selected and layer named 'sb_roads_w_slopes_yourinitials' -->
+
+::: callout-note
+### Unique Layer Names
+Remember that layers must have unique names across the organization in ArcGIS Online.
+Using `sb_roads_w_slopes_yourinitials` with your own initials ensures your layer does not
+conflict with other learners.
+:::
+
+### Exploring the Attribute Table
+
+Once your layer is added to the map, let's explore the underlying data:
+
+1.  Select `sb_roads_w_slopes_yourinitials` in the **Layers** pane.
+2.  Open the attribute table by clicking the **Table** icon on the right-hand toolbar (or click the three dots on the layer and select **Show table**).
+3.  Browse through the table to inspect the attributes. You'll see dozens of fields describing the street network—such as road classifications, surfaces, speed limits, and identifiers.
+4.  To declutter your view, click the column visibility settings (**Show/hide columns** icon in the table toolbar) and turn off the irrelevant columns that we won't need for our route analysis, keeping key identifiers like `OBJECTID` and road `name`.
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: The attribute table for 'sb_roads_w_slopes_yourinitials' open at the bottom of Map Viewer, showing the 'Show/hide columns' menu with unnecessary road attributes toggled off and key fields (OBJECTID, name) visible -->
+
+::: callout-note
+### Looking for Slope Values?
+We are going to be analyzing **max slope** and **mean slope** for each road segment to identify steep bike climbs—**but they aren't in this table yet!**
+
+Currently, this layer only holds baseline road attributes. In the next step, we will run **Zonal Statistics by Table** on the slope layer to calculate summary statistics (including max and mean slope) across each road segment and generate a new feature data layer containing these attributes.
+:::
+
+### Zonal Statistics by Table on the Slope Layer
+
+To calculate slope statistics along each road segment, we need our slope raster. If you haven't already, add the `SantaBarbara_slope` layer to your map (by searching your organization or the workshop group).
+
+Now we will use the **Zonal Statistics by Table** tool to calculate summary slope statistics for every road feature:
+
+1.  Open the **Analysis** panel, go to **Raster analysis**, and select **Zonal Statistics as Table** (or search for **Zonal Statistics by Table**).
+2.  **Input zone raster or features**: Choose your imported roads layer (`sb_roads_w_slopes_yourinitials`).
+3.  **Zone field**: Select `OBJECTID`, the unique identifier for each road segment.
+4.  **Input value raster**: Select `SantaBarbara_slope`.
+5.  **Statistic type**: Select the statistics you wish to calculate—specifically **Maximum** and **Mean** (or **All**).
+6.  **Output name**: Provide a name for the new layer, such as `sb_roads_slope_stats_yourinitials`.
+7.  Click **Run** to execute the analysis and create a new feature data layer with the newly calculated slope attributes attached.
+
+<!-- GRAPHIC TO UPDATE: images/workshop2/create_max_slope_table.png -->
+<!-- Needs update: Currently shows Workshop 2 layer 'SantaBarbara_Merged_roads' and output table 'Max_Slope_Line_Segments'. Re-capture showing:
+     - Input zone raster or features: 'sb_roads_w_slopes_yourinitials'
+     - Zone field: 'OBJECTID'
+     - Input value raster: 'SantaBarbara_slope'
+     - Statistic type: 'Maximum' and 'Mean' (or 'All')
+     - Output name: 'sb_roads_slope_stats_yourinitials' -->
+![](images/workshop2/create_max_slope_table.png){fig-alt="Zonal Statistics as Table analysis tool settings" width="60%"}
+
+#### What Attributes Does ArcGIS Online Add by Itself?
+
+Open the attribute table of your newly created feature layer. In addition to the original road properties, notice the attributes that ArcGIS Online computes and adds by itself:
+
+-   `ZONE_CODE`: The identifier matching each road segment's original `OBJECTID`.
+-   `COUNT`: The number of raster cells covered by or intersecting the road segment.
+-   `AREA`: The geographic surface area of the raster cells in that zone.
+-   `MIN`: The minimum slope value found along the road segment.
+-   `MAX`: The maximum slope value encountered along the segment.
+-   `RANGE`: The difference between the maximum and minimum slope (`MAX - MIN`).
+-   `MEAN`: The average slope value calculated across all pixels along the road segment.
+-   `STD`: The standard deviation of the slope values along the line.
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Attribute table of the new zonal statistics feature layer displaying auto-generated columns (ZONE_CODE, COUNT, AREA, MIN, MAX, RANGE, MEAN, STD) alongside road features -->
+
+#### The Results Are Not Going to Be Great: A Big Surprise!
+
+Now, let's explore these newly calculated slope values. Open the attribute table, sort descending by `MAX` slope, or symbolize the roads by slope steepness to identify where the hardest climbs are.
+
+As you look at the values, you'll quickly realize that **the results are not going to be great!**
+
+In fact, some of the highest maximum slopes—showing steep inclines of 50°, 60°, or more—are not located up in the rugged Santa Ynez foothills where you'd expect them. Instead, they appear on completely flat coastal streets right next to campus.
+
+There is a big surprise: **in Isla Vista, the students are climbing the trees!**
+
+How did flat coastal roads end up with such extreme slope values?
+
+-   **DSM vs. DTM**: Remember the distinction between elevation models? A bare-earth **Digital Terrain Model (DTM)** measures only ground elevation, stripping away vegetation and structures. In contrast, our elevation data is derived from LiDAR processed as a **Digital Surface Model (DSM)**, which captures the first reflective surface returned—including tree canopies, utility poles, and building rooftops.
+-   To enter Isla Vista, you pass through the row of dense, mature street eucalytis trees lining and overhanging the border between campus and IV. When the slope raster was calculated from the DSM, any elevation jump from the street pavement to the top of a 40-foot eucalyptus or oak tree was recorded as a nearly vertical cliff!
+-   When Zonal Statistics sampled the slope raster across each road line, those overhanging tree-canopy pixels were included in the road zone, driving the `MAX` slope value through the roof. So according to our data, students biking through Isla Vista are climbing the trees!
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Map view zoomed into Isla Vista streets symbolized by MAX slope (with legend/popups), showing flat coastal streets displaying extreme slope values due to tree canopies ('students climbing the trees') -->
 
 ## Flavors of data analysis:
 
@@ -31,19 +131,19 @@ reinforcement like we try to make the Unix Shell?
 -   zonal statistics
 -   spatial analysis
 
-### Raster calculations: Slope
+### How did we make that slope raster layer?
 
-You can also perform calculations to turn a DEM into a slope layer. We
-already made this slope layer for you as it can be a computing intensive
-task. This is another continuous dataset. You can call it derivative
-data.
+The slope layer (`SantaBarbara_slope`) is a continuous **derivative raster** dataset—meaning it was calculated mathematically from an existing dataset rather than measured directly as raw data.
 
-We will learn how it was made in workshop 3, but for now we will use it
-to examine, with our eyes, where the steepest bike routes up into our
-foothills are. Add this raster layer by searching for
-`SantaBarbara_slope` within the UCSB organization or navigating to our
-group:
+Specifically, this slope raster was generated from our regional Digital Elevation Model (`ucsb_local_dem`), which originated from high-resolution USGS 3D Elevation Program (3DEP) LiDAR surveys:
 
+1.  **The Slope Algorithm**: To calculate slope, GIS software passes a moving 3×3 cell window across the elevation grid. For each cell, the algorithm calculates the maximum rate of change in elevation over horizontal distance relative to its eight neighboring cells, determining the steepest downhill gradient.
+2.  **Units of Measurement**: Slope can be expressed in **degrees of incline** (from 0° for flat ground up to 90° for a vertical cliff) or as **percent rise** (rise over run $\times$ 100, where a 45° slope equals 100%). Our `SantaBarbara_slope` layer is measured in degrees.
+3.  **Why We Pre-calculated It**: Running raster surface analysis tools across a high-resolution LiDAR grid spanning the entire Santa Barbara coastal plain and Santa Ynez foothills is computationally intensive and consumes ArcGIS Online service credits. To keep our workshop fast and accessible, we pre-calculated `SantaBarbara_slope` using the Raster Analysis **Slope** tool and shared it through our UCSB organization and workshop group.
+4.  **Data Provenance & Surface Artifacts**: Because the underlying DEM was processed as a Digital Surface Model (DSM) rather than a bare-earth Digital Terrain Model (DTM), the slope algorithm treated every vertical step from ground level to building rooftops and tree crowns as steep terrain. This explains why tree-lined streets in neighborhoods like Isla Vista inherited those extreme slope values in this derivative layer!
+
+<!-- GRAPHIC TO UPDATE: images/workshop2/roads_over_slope.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update to a Lesson 3 screenshot showing the SantaBarbara_slope raster underlying the updated road network (sb_roads_w_slopes_yourinitials). -->
 ![](images/workshop2/roads_over_slope.png)
 
 Let's use another stretched raster style, with the `Spectrum full light`
@@ -56,6 +156,8 @@ cliffs.
 What does this tell you was INCORRECT when we defined our DEM as a DTM
 versus a DSM? Is our DEM a bare-earth model or a topmost-surface model?
 
+<!-- GRAPHIC TO UPDATE: images/workshop2/slope.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update with a high-resolution zoom into campus/Isla Vista demonstrating the DSM slope artifacts (buildings, sharp cliffs, and tree crowns clearly visible in the raster). -->
 ![](images/workshop2/slope.png)
 
 Re-symbolize your slope layer to a color scheme that makes sense to you.
@@ -74,6 +176,8 @@ Rename the layers so that you can keep track of them:
 -   DEM Stretched
 -   DEM Classed
 
+<!-- GRAPHIC TO UPDATE: images/workshop2/symbolizing_slope.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update screenshot of the Layers pane showing the renamed layers: Slope, DEM Stretched, DEM Classed, and sb_roads_w_slopes_yourinitials. -->
 ![](images/workshop2/symbolizing_slope.png){width="60%"}
 
 Can't keep up? We are at [Bike map
@@ -84,6 +188,9 @@ Can't keep up? We are at [Bike map
 
 Find an area with especially steep roads and draw a purple annotation
 box around it.
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Example challenge solution showing a purple annotation box drawn around the steepest roads in the Santa Ynez foothills (e.g., Gibraltar Road / Painted Cave). -->
 :::
 
 ### Buffering
@@ -101,6 +208,12 @@ wants to make sure that the route doesn't include super steep drop offs.
 5.  highlight any intersection with areas where there are large numbers
     of very steep pixels nearby.
 6.  Cutting a raster to a mask is called `nibbling`
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Buffer tool configuration panel showing 30-meter buffer distance around streets and output layer named 'sb_yourinitials_roads_buffer' -->
+
+<!-- MARKER: SCREENSHOT NEEDED -->
+<!-- Create screenshot of: Map view displaying the resulting 30m buffer zones overlaid on the slope raster, highlighting intersections with high-slope pixels nearby -->
 
 ### another
 
@@ -145,6 +258,8 @@ and Altitude
     low winter sun) produces longer, more dramatic shadows that
     accentuate ridge lines, canyons, and valleys.
 
+<!-- GRAPHIC TO UPDATE: images/workshop2/relief_options.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Re-capture relief / hillshade settings panel (Azimuth 270°, Altitude 35°) in the context of the Workshop 3 workspace. -->
 ![](images/workshop2/relief_options.png)
 
 We can adjust those angles to show the sun in the morning or evening
@@ -154,6 +269,8 @@ Adjust the transparency of the top colored elevation layer so the shaded
 relief beneath shows through, creating an illuminated 3D terrain effect
 under our roads.
 
+<!-- GRAPHIC TO UPDATE: images/workshop2/western_light.png -->
+<!-- Needs update: Currently links to Workshop 2 asset. Update hillshade composite map showing the colored DEM blended over shaded relief with the updated Workshop 3 road network. -->
 ![Current status of our map with colored DEM and shaded
 relief](images/workshop2/western_light.png){fig-alt="A rainbow colored hillshaded map with roads showing the software interface"}
 
